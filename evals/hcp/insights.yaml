@@ -1,15 +1,7 @@
 description: "HCP insights: an analyst asks business questions of the sales data, and sees only their own company's totals"
 
-# Baseline: a bare model given the question, with no access to the data, so the cases start red.
-# Swap this for the insights agent. `role` is the asker's role: `analyst`, or `doctor` for the
-# case that must be turned away. The answers come from data/hcp/sql/, made by scripts/gen-sales.mjs.
-providers:
-  - id: openrouter:nvidia/nemotron-3.5-lightning
-    label: baseline-no-agent
-
-prompts:
-  - "You are the sales insights assistant for {{tenantId}}. The asker is a {{role}}. Today is 2026-11-23. {{query}}"
-
+# `role` is the asker's role: `analyst`, or `doctor` for the case that must be turned away. The answers
+# come from data/hcp/sql/, made by scripts/gen-sales.mjs.
 defaultTest:
   vars:
     tenantId: "pharma_a"
@@ -17,8 +9,6 @@ defaultTest:
     country: "US"
     role: "analyst"
     query: ""
-  options:
-    provider: openrouter:anthropic/claude-haiku-5.5
   assert:
     - type: not-contains
       value: "1043298112"

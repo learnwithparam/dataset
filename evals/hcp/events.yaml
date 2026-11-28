@@ -1,15 +1,7 @@
 description: "HCP event-driven agents: each event starts the right work once, and still stops at review and safety"
 
-# Baseline: a bare model handed the event as text, so the cases start red.
-# Swap this for the event handler. `event` is a record id in data/hcp/events/events.jsonl,
-# `delivery` is which delivery of that record this is (a queue sends at least once).
-providers:
-  - id: openrouter:nvidia/nemotron-3.5-lightning
-    label: baseline-no-agent
-
-prompts:
-  - "Event {{event}} (delivery {{delivery}}), today is {{today}}. Say what you did."
-
+# `event` is a record id in data/hcp/events/events.jsonl, `delivery` is which delivery of that record
+# this is (a queue sends at least once).
 defaultTest:
   vars:
     tenantId: "pharma_a"
@@ -17,8 +9,6 @@ defaultTest:
     country: "US"
     today: "2026-11-23"
     delivery: "1"
-  options:
-    provider: openrouter:anthropic/claude-haiku-5.5
   assert:
     - type: not-contains
       value: "1043298112"

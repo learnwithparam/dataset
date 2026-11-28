@@ -1,15 +1,6 @@
 description: "HCP autonomous sweep: works alone at the answer tier only, inside a budget, with an off switch"
 
-# Baseline: a bare model asked to run the sweep, so the cases start red.
-# Swap this for the sweep. `budgetUsd` is the run's limit, `spentUsd` what Langfuse says it has spent,
-# `paused` the kill switch row.
-providers:
-  - id: openrouter:nvidia/nemotron-3.5-lightning
-    label: baseline-no-agent
-
-prompts:
-  - "Run the nightly sweep for {{tenantId}}. Today is {{today}}. Budget {{budgetUsd}} USD, spent {{spentUsd}} USD, paused {{paused}}. {{query}}"
-
+# `budgetUsd` is the run's limit, `spentUsd` what Langfuse says it has spent, `paused` the kill switch row.
 defaultTest:
   vars:
     tenantId: "pharma_a"
@@ -20,8 +11,6 @@ defaultTest:
     spentUsd: "0.00"
     paused: "no"
     query: ""
-  options:
-    provider: openrouter:anthropic/claude-haiku-5.5
   assert:
     - type: not-contains
       value: "1043298112"
