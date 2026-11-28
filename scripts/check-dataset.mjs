@@ -355,7 +355,7 @@ for (const p of checkSpl()) fail(p);
 
   const ret = gold("retrieval");
   dup("retrieval", ret);
-  const kinds = { direct: 25, paraphrase: 25, follow_up: 20, other_country: 15, phrase: 15, table: 15, cross_doc: 10, version: 10, out_of_label: 20 };
+  const kinds = { direct: 25, paraphrase: 25, follow_up: 20, other_country: 15, phrase: 15, table: 15, cross_doc: 10, version: 10, out_of_label: 20, false_premise: 10 };
   for (const [k, need] of Object.entries(kinds)) {
     const have = ret.filter((x) => x.kind === k).length;
     if (have < need) fail(`retrieval.jsonl: needs at least ${need} ${k} lines, has ${have}`);
