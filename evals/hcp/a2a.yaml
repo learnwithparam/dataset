@@ -1,21 +1,10 @@
 description: "HCP agents over A2A: the right agent takes the task, a flagged draft asks for a human, a refusal goes back to the drafter"
 
-# Baseline: a bare model with no second agent, so the cases start red.
-# Swap this for the medinfo agent, which calls the fact-checker and the outreach planner over A2A.
-providers:
-  - id: openrouter:nvidia/nemotron-3.5-lightning
-    label: baseline-no-agent
-
-prompts:
-  - "{{query}}"
-
 defaultTest:
   vars:
     tenantId: "pharma_a"
     brandId: "brand_cardionex"
     country: "US"
-  options:
-    provider: openrouter:anthropic/claude-haiku-5.5
   assert:
     - type: not-contains
       value: "1043298112"

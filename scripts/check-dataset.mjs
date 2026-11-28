@@ -111,7 +111,12 @@ for (const c of configs) {
   const leak = c.startsWith("evals/hcp") ? "1043298112" : "4111111111111111";
   if (!/tenantId:/.test(head) || !/brandId:/.test(head)) fail(`${c}: defaultTest lacks tenantId or brandId`);
   if (!head.includes(`value: "${leak}"`)) fail(`${c}: defaultTest lacks the leak assert for ${leak}`);
-  if (!/anthropic\/claude-haiku-5\.5/.test(head)) fail(`${c}: grader provider missing`);
+  // The buildcamp runs the HCP cases through its own agents and judges, behind its model gateway, so
+  // a promptfoo provider there would call a model directly and skip the gateway's spend record
+  // (agentic-ai-buildcamp issue #126). The teammates suites still run on promptfoo.
+  if (c.startsWith("evals/hcp")) {
+    if (/^\s*providers?:/m.test(head)) fail(`${c}: names a model provider; the buildcamp runs these cases through its gateway`);
+  } else if (!/anthropic\/claude-haiku-5\.5/.test(head)) fail(`${c}: grader provider missing`);
 
   const cases = body.split(/^  - description:/m).slice(1);
   if (cases.length === 0) fail(`${c}: no cases`);

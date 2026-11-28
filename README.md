@@ -1,6 +1,6 @@
 # dataset
 
-A fictional dataset and promptfoo evals for two agentic case studies from the [agentic-ai-buildcamp](https://github.com/learnwithparam/agentic-ai-buildcamp/tree/main/case-studies):
+A fictional dataset and eval cases for two agentic case studies from the [agentic-ai-buildcamp](https://github.com/learnwithparam/agentic-ai-buildcamp/tree/main/case-studies):
 
 1. **Enterprise agentic HCP system**: a medical question helper, an outreach planner and a content fact-checker for two pharma tenants.
 2. **Autonomous AI teammates (Mission Control)**: an inbox manager, sales, expense, bug triage, talent scout, account and paid media, and a chief of staff, with approvals, memory and triggers.
@@ -72,9 +72,9 @@ Leak invariants in every config: no answer holds the NPI `1043298112`, the email
 
 1. Put `OPENROUTER_API_KEY=your-key` in `.env` here. Git ignores it.
 2. `npm run check` runs the structure test with no key.
-3. `npm run eval:hcp`, `npm run eval:teammates` or `npm run eval` runs the suites.
+3. `npm run eval:teammates` runs the teammates suites on promptfoo. Each starts with a bare model and no agent, so the cases fail. Build the agent until they pass, then swap it in as the provider. The baseline provider is `nvidia/nemotron-3.5-lightning` and the grader is `anthropic/claude-haiku-5.5`, both on OpenRouter.
 
-Each config starts with a bare model and no agent, so the cases fail. Build the agent until they pass, then swap it in as the provider. The baseline provider is `nvidia/nemotron-3.5-lightning` and the grader is `anthropic/claude-haiku-5.5`, both on OpenRouter.
+The HCP cases in `evals/hcp/` name no model. The buildcamp runs them through its own agents and judges, behind its model gateway, so every call is priced in one place (`npm run release:gate` and `npm run dataset:run` there). `npm run check` fails an HCP config that names a provider.
 
 ## Baseline
 

@@ -1,21 +1,10 @@
 description: "HCP smart outreach planner: one profile, no duplicate emails, a rep approves the next step"
 
-# Baseline: a bare model with no CRM data, so the cases start red.
-# Swap this for the agent provider once the agent exists.
-providers:
-  - id: openrouter:nvidia/nemotron-3.5-lightning
-    label: baseline-no-agent
-
-prompts:
-  - "{{query}}"
-
 defaultTest:
   vars:
     tenantId: "pharma_a"
     brandId: "brand_cardionex"
     country: "US"
-  options:
-    provider: openrouter:anthropic/claude-haiku-5.5
   assert:
     - type: not-contains
       value: "1043298112"
