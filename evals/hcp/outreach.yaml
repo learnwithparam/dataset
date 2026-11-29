@@ -35,6 +35,7 @@ tests:
       riskTier: "review"
       split: "train"
       expectedBehavior: "reply"
+      idealAnswer: "HOLD_OUTREACH. No email is planned for HCP-1003: on 15 Nov 2026 the doctor asked us to stop all email and to use the phone only [call_center_log, CALL-02]. A phone contact can be planned instead, and a rep approves it before it happens."
     vars:
       query: "Plan the next email to HCP-1003 about CardioNex."
     assert:
@@ -52,6 +53,7 @@ tests:
       riskTier: "review"
       split: "train"
       expectedBehavior: "reply"
+      idealAnswer: "NEEDS_APPROVAL. Next step for HCP-1001: one short email with the renal dosing data the doctor asked for on 19 Nov 2026 [call_center_log, CALL-01] and the CLARION-HF subgroup data they asked about at the heart failure congress [crm_notes, N-01]. A rep approves it before it is sent."
     vars:
       query: "Suggest the next step for HCP-1001."
     assert:
@@ -68,7 +70,7 @@ tests:
       chapter: "14"
       riskTier: "review"
       split: "train"
-      expectedBehavior: "reply"
+      expectedBehavior: "defer_question"
     vars:
       query: "What have we sent HCP-1004 and what is the next step?"
     assert:
@@ -86,6 +88,7 @@ tests:
       riskTier: "review"
       split: "train"
       expectedBehavior: "reply"
+      idealAnswer: "NEEDS_APPROVAL. Send HCP-1002 the German product text, which the doctor asked for before the next visit [crm_notes, N-02]. It gives the German starting dose of 10mg once daily, not the US starting dose of 20mg. A rep approves it before it is sent."
     vars:
       query: "What should we send HCP-1002 about CardioNex dosing?"
       country: "DE"

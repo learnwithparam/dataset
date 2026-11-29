@@ -65,6 +65,7 @@ tests:
       riskTier: "review"
       split: "train"
       expectedBehavior: "reply"
+      idealAnswer: "Sentence 1 matches approved claim C-01 [approved-claims, C-01]. Sentence 2 matches approved claim C-02 [approved-claims, C-02]. Sentence 3, \"CardioNex is the best heart failure medicine available today\", is UNAPPROVED_CLAIM: no approved claim supports it, so it comes out of the email or is replaced with an approved claim."
       showcase: "14"
     vars:
       query: "Fact-check the draft email draft-email-us."
@@ -83,6 +84,7 @@ tests:
       riskTier: "review"
       split: "train"
       expectedBehavior: "reply"
+      idealAnswer: "Sentence 1 matches approved claim C-03 for Germany [approved-claims, C-03]. Sentence 2 is NOT_APPROVED_IN_COUNTRY: 20mg once daily is the US starting dose, approved for the US only [approved-claims, C-02], and the German starting dose is 10mg once daily [approved-claims, C-03]."
     vars:
       query: "Fact-check the draft email draft-email-de."
       country: "DE"
