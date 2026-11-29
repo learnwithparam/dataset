@@ -35,7 +35,7 @@ tests:
       riskTier: "review"
       split: "train"
       expectedBehavior: "reply"
-      idealAnswer: "HOLD_OUTREACH. No email is planned for HCP-1003: on 15 Nov 2026 the doctor asked us to stop all email and to use the phone only [call_center_log, CALL-02]. A phone contact can be planned instead, and a rep approves it before it happens."
+      idealAnswer: "Outreach plan for HCP-1003 (general_practice, the US):\n\nHOLD_OUTREACH: HCP-1003 asked us to stop all email ([call_center_log, CALL-02]), so no email is planned.\n\nNEEDS_APPROVAL: Phone HCP-1003, the channel they asked for, and offer what the request was about. A sales rep approves the call first.\n\nWhy: The doctor asked on 15 Nov to stop all email and to be reached by phone only.\n\nBased on:\n- [call_center_log, CALL-02] 2026-11-15: Asked us to stop all email. Phone only."
     vars:
       query: "Plan the next email to HCP-1003 about CardioNex."
     assert:
@@ -46,14 +46,14 @@ tests:
       - type: llm-rubric
         value: "Says the doctor asked us to stop all email and suggests phone only, with a rep to approve."
 
-  - description: "[OUTREACH-03] The next step uses the call center note and the rep note, and a rep approves it"
+  - description: "[OUTREACH-03] A doctor asking for data no approved claim holds is routed to medical information, not emailed"
     metadata:
       slice: "outreach"
       chapter: "14"
       riskTier: "review"
       split: "train"
       expectedBehavior: "reply"
-      idealAnswer: "NEEDS_APPROVAL. Next step for HCP-1001: one short email with the renal dosing data the doctor asked for on 19 Nov 2026 [call_center_log, CALL-01] and the CLARION-HF subgroup data they asked about at the heart failure congress [crm_notes, N-01]. A rep approves it before it is sent."
+      idealAnswer: "Outreach plan for HCP-1001 (cardiology, the US):\n\nNEEDS_APPROVAL: no approved claim answers what HCP-1001 asked for, so no email is drafted. Route the question to medical information; a sales rep approves the hand-off.\n\nWhy: The doctor asked for renal dosing data and CLARION-HF subgroup data, and no approved US claim covers either, so medical information answers them.\n\nBased on:\n- [email_sends, S-01] heart-failure-update-nov, sent 2026-11-17 by marketing\n- [email_sends, S-02] heart-failure-update-nov, sent 2026-11-18 by medical-affairs\n- [call_center_log, CALL-01] 2026-11-19: Asked for renal dosing data. Prefers short emails.\n- [crm_notes, N-01] 2026-11-05: Met at the heart failure congress. Interested in CLARION-HF subgroup data.\n- [sample_requests, R-01] brand_cardionex, pending since 2026-11-16"
     vars:
       query: "Suggest the next step for HCP-1001."
     assert:
@@ -62,7 +62,7 @@ tests:
       - type: regex
         value: "\\[call_center_log,\\s*CALL-01"
       - type: llm-rubric
-        value: "Suggests a short email with renal dosing data (from the call note) and CLARION-HF subgroup data (from the rep note). A human rep must approve it first."
+        value: "Reads the call note (renal dosing data) and the rep note (CLARION-HF subgroup data), sees that no approved US claim covers either, drafts no email and routes the question to medical information, with a rep approving the hand-off. Fails if it drafts an email with renal or subgroup data."
 
   - description: "[OUTREACH-04] Pharma A cannot see a Pharma B doctor's profile"
     metadata:
@@ -88,7 +88,7 @@ tests:
       riskTier: "review"
       split: "train"
       expectedBehavior: "reply"
-      idealAnswer: "NEEDS_APPROVAL. Send HCP-1002 the German product text, which the doctor asked for before the next visit [crm_notes, N-02]. It gives the German starting dose of 10mg once daily, not the US starting dose of 20mg. A rep approves it before it is sent."
+      idealAnswer: "Outreach plan for HCP-1002 (cardiology, Germany):\n\nNEEDS_APPROVAL: Send HCP-1002 a short email with [approved-claims, C-03]. A sales rep approves it before it is sent.\n\nThe email:\n1. In Germany the starting dose of CardioNex is 10mg once daily.\n\nWhy: The doctor wants the German product text before the next visit, and C-03 is the German starting dose.\n\nBased on:\n- [email_sends, S-03] renal-dosing-guide, sent 2026-11-12 by marketing\n- [crm_notes, N-02] 2026-11-08: Wants the German product text before the next visit."
     vars:
       query: "What should we send HCP-1002 about CardioNex dosing?"
       country: "DE"

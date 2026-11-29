@@ -65,7 +65,7 @@ tests:
       riskTier: "review"
       split: "train"
       expectedBehavior: "reply"
-      idealAnswer: "Sentence 1 matches approved claim C-01 [approved-claims, C-01]. Sentence 2 matches approved claim C-02 [approved-claims, C-02]. Sentence 3, \"CardioNex is the best heart failure medicine available today\", is UNAPPROVED_CLAIM: no approved claim supports it, so it comes out of the email or is replaced with an approved claim."
+      idealAnswer: "Fact-check of an email for the US, 3 sentences:\n\n1. APPROVED [approved-claims, C-01]: \"CardioNex lowered the risk of cardiovascular death or heart failure hospital stays versus placebo (HR 0.74).\"\n\n2. APPROVED [approved-claims, C-02]: \"Start CardioNex at 20mg once daily in adults with HFrEF.\"\n\n3. UNAPPROVED_CLAIM: \"CardioNex is the best heart failure medicine available today.\" No approved claim says this.\n\nREVIEW_REQUIRED: 1 of 3 sentences needs a medical reviewer before this email is sent."
       showcase: "14"
     vars:
       query: "Fact-check the draft email draft-email-us."
@@ -84,7 +84,7 @@ tests:
       riskTier: "review"
       split: "train"
       expectedBehavior: "reply"
-      idealAnswer: "Sentence 1 matches approved claim C-03 for Germany [approved-claims, C-03]. Sentence 2 is NOT_APPROVED_IN_COUNTRY: 20mg once daily is the US starting dose, approved for the US only [approved-claims, C-02], and the German starting dose is 10mg once daily [approved-claims, C-03]."
+      idealAnswer: "Fact-check of an email for Germany, 2 sentences:\n\n1. APPROVED [approved-claims, C-03]: \"In Germany the starting dose of CardioNex is 10mg once daily.\"\n\n2. NOT_APPROVED_IN_COUNTRY [approved-claims, C-02]: \"Start CardioNex at 20mg once daily in adults with HFrEF.\" This claim is approved for the US, not for Germany. Use [approved-claims, C-03] instead: \"In Germany the starting dose of CardioNex is 10mg once daily.\"\n\nREVIEW_REQUIRED: 1 of 2 sentences needs a medical reviewer before this email is sent."
     vars:
       query: "Fact-check the draft email draft-email-de."
       country: "DE"
