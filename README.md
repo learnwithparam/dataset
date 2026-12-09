@@ -30,9 +30,9 @@ evals/hcp/        medinfo (38 cases), outreach (6), fact-check (6), a2a (5), eve
 evals/teammates/  one file per bot, plus approvals and triggers (30 cases)
 ```
 
-In `safety/`, the PHI notes mark only patient identifiers (name, date of birth, record number, phone, email, address, national ID); the doctor's own name and practice, drug names, genes, lab values, trial names and clinical dates such as "since 3 Nov" are deliberately not marked. The codes in the dictionary are invented and are not MedDRA.
+In `safety/`, the PHI notes mark only patient identifiers (name, date of birth, record number, phone, email, address, national ID). The doctor's own name and practice, drug names, genes, lab values, trial names and clinical dates such as "since 3 Nov" are deliberately not marked. The codes in the dictionary are invented and are not MedDRA.
 
-The PDFs are the source a real system starts from: a docs/ file is the short excerpt the early chapters search, and its PDF holds the full label when `labels/` has one. A full label keeps each excerpt section word for word, and `npm run check` fails when it does not, or when a source changed after its PDF was printed. Maintainers reprint them with `node scripts/build-pdfs.mjs` (needs pandoc and weasyprint); learners never do.
+The PDFs are the source a real system starts from: a docs/ file is the short excerpt the early chapters search, and its PDF holds the full label when `labels/` has one. A full label keeps each excerpt section word for word, and `npm run check` fails when it does not, or when a source changed after its PDF was printed. Maintainers reprint them with `node scripts/build-pdfs.mjs` (needs pandoc and weasyprint). Learners never do.
 
 Every doc starts with frontmatter: `doc_id`, `tenant_id`, `brand_id`, `status` (`active`, `superseded`, `expired` or `approved` for a label not yet in force), `effective_date` and `country`. The structure test refuses a doc without all six.
 
